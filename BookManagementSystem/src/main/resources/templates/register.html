@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #00c6ff, #0072ff, #f7971e, #ffd200);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .register-box {
+            width: 400px;
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            box-shadow: 0 0 8px rgba(255,255,255,0.7);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .msg {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #ff4b5c;
+        }
+
+        .success {
+            color: #00ffae;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .link a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 420px) {
+            .register-box {
+                width: 90%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>Create Account</h2>
+
+    <form th:action="@{/register}" method="post" th:object="${user}">
+
+        <div class="input-group">
+            <input type="text" th:field="*{name}" placeholder="Full Name" required />
+        </div>
+
+        <div class="input-group">
+            <input type="email" th:field="*{email}" placeholder="Email" required />
+        </div>
+
+        <div class="input-group">
+            <input type="password" th:field="*{password}" id="password" placeholder="Password" required />
+            <span class="toggle-password" onclick="togglePassword()">👁</span>
+        </div>
+
+        <div class="input-group">
+            <input type="number" th:field="*{mobileNumber}" placeholder="Mobile Number" required />
+        </div>
+
+        <div class="input-group">
+            <select th:field="*{role}" required>
+                <option value="">Select Role</option>
+                <option value="SELLER">Seller</option>
+                <option value="BUYER">Buyer</option>
+            </select>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p th:if="${error}" class="msg error" th:text="${error}"></p>
+    <p th:if="${success}" class="msg success" th:text="${success}"></p>
+
+    <div class="link">
+        <a th:href="@{/login}">Already have an account? Login</a>
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordField = document.getElementById("password");
+        passwordField.type =
+            passwordField.type === "password" ? "text" : "password";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg,#ff416c,#ff4b2b);
+            color: white;
+            text-align: center;
+            padding: 60px;
+        }
+        .card {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: white;
+            color: #ff416c;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Admin Dashboard 👑</h1>
+    <p>Email: <span th:text="${email}"></span></p>
+
+    <h3>Admin Controls</h3>
+    <p>• View All Users</p>
+    <p>• Delete Users</p>
+    <p>• Manage System</p>
+
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+</body>
+</html>
